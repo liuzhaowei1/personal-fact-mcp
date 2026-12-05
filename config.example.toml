@@ -1,0 +1,107 @@
+# Public configuration template for personal-fact-mcp
+# Copy to config.local.toml and point to your own Markdown fact source paths.
+# Out of the box, this example points to ./starter_vault so you can test immediately.
+
+[paths]
+directives_path = "./starter_vault/DIRECTIVES.md"
+index_path = "./starter_vault/memory/INDEX.md"
+memory_dir = "./starter_vault/memory"
+writing_rules_path = "./starter_vault/memory/memory-writing-rules.md"
+cache_dir = "./.index_cache"
+# Optional: set to your skills directory if you use [[<skill>/SKILL]] pointers
+# skills_dir = "~/.agents/skills"
+
+[server]
+listen_host = "127.0.0.1"
+listen_port = 8795
+
+[auth]
+# Optional Bearer token -> trusted client_id mapping for HTTP MCP requests.
+# When configured, every /mcp request must send `Authorization: Bearer <token>`,
+# sessions are cryptographically bound to the authenticated client_id, and
+# self-asserted `client_id` arguments are ignored for write authorization.
+# Leave empty for zero-friction single-user localhost mode (where the Plan A
+# desktop Diff approval window + authenticated approval daemon form the write boundary).
+[auth.tokens]
+# "replace-with-strong-random-token" = "opencode"
+
+[embedding]
+# Default: Chinese / Chinese-English mixed notes (fast CPU ONNX via fastembed)
+model_name = "BAAI/bge-small-zh-v1.5"
+query_prefix = "为这个句子生成表示以用于检索相关文章："
+cosine_floor = 0.58
+
+# For English-only vaults, you may switch to:
+# model_name = "BAAI/bge-small-en-v1.5"
+# query_prefix = "Represent this sentence for searching relevant passages: "
+# cosine_floor = 0.58
+
+[retrieval]
+# Optional vault-specific short generic trigger words to damp against false positives
+extra_generic_triggers = []
+
+[retrieval.precise]
+max_files = 3
+char_budget = 14000
+min_score = 0.46
+dropoff_ratio = 0.66
+graph_gamma = 0.16
+seed_threshold = 0.58
+
+[retrieval.panoramic]
+max_files = 6
+char_budget = 32000
+min_score = 0.36
+dropoff_ratio = 0.45
+graph_gamma = 0.32
+seed_threshold = 0.48
+
+[governance]
+# "auto"          -> native desktop launches local Tkinter Diff window directly;
+#                    WSL routes via connected authenticated Windows long-poll daemon.
+# "local_tk"      -> always spawn local Tkinter Diff window (never routed to broker).
+# "remote_daemon" -> require connected authenticated outbound approval daemon (HTTP only).
+# "readonly"      -> hard-disable all write commits (safe for headless/SSH servers).
+approval_mode = "auto"
+
+# Optional explicit secret for /internal/approval/* (X-Approval-Token).
+# If empty, a 32-byte random token is auto-generated at `<cache_dir>/approval.token` (0600).
+approval_token = ""
+
+# Optional external vault folder prefixes to ignore during memory_health dead-link audits
+# Example: external_link_prefixes = ["Notes/", "References/"]
+external_link_prefixes = []
+
+# Optional extra note injected into every memory_bootstrap response
+bootstrap_note = ""
+
+# Optional H2 headings in DIRECTIVES.md to omit from memory_bootstrap
+directives_skip_sections = []
+
+# Filename suffixes recognized as archive files (excluded from primary retrieval, tiered >8K)
+archive_suffixes = ["归档", "档案", "-archive", "_archive"]
+
+# H2 headings in INDEX.md extracted into the resident persona layer
+behavior_section_headings = ["行为约束", "Behavioral Constraints", "Hard Constraints"]
+
+# Fail fast at startup if directives/INDEX are missing or offline model cache cannot load
+strict_startup = false
+
+# Security default: HTTP callers without [auth.tokens] Bearer credentials are downgraded to read-only
+# for memory_propose even if [clients] grants approvable_write. Set true ONLY for isolated local debugging.
+allow_unauthenticated_http_write = false
+
+# In-memory session lifecycle bounds
+session_ttl_sec = 7200
+max_sessions = 128
+
+[clients]
+# Permissions: "readonly" | "approvable_write"
+# Secure by default: opt in only the specific Harness client_ids you trust to propose writes.
+default = "readonly"
+# claude-code = "approvable_write"
+# opencode = "approvable_write"
+# codex = "approvable_write"
+# cursor = "approvable_write"
+# antigravity = "approvable_write"
+# reasonix = "approvable_write"

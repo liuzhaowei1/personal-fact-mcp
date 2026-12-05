@@ -1,0 +1,10 @@
+{
+  "client_id": "codex",
+  "action": "patch",
+  "target": "public-approval-example",
+  "summary": "Update the public canary rollout threshold and its index entry.",
+  "proposal_id": "public-figure-2",
+  "warnings": [],
+  "diff_text": "--- canary-rollout.md\n+++ canary-rollout.md\n@@ -8,3 +8,3 @@\n ## Rollout policy\n-Start at 10% of traffic.\n+Start at 5% of traffic.\n Observe for at least 15 minutes.\n",
+  "index_diff_text": "--- INDEX.md\n+++ INDEX.md\n@@ -4,1 +4,1 @@\n-| [[canary-rollout]] | Initial canary at 10% |\n+| [[canary-rollout]] | Initial canary at 5% |\n"
+}

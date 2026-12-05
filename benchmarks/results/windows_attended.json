@@ -1,0 +1,46 @@
+{
+  "client": "Codex app-server",
+  "transport": "stdio",
+  "public_fixture": "benchmarks/public_vault",
+  "times_ms": {
+    "process_start_to_tool_discovery": 8180.0,
+    "memory_bootstrap": 85.9,
+    "memory_sync": 5.9,
+    "memory_read": 9.0,
+    "propose_to_visible_ms": 1667.0,
+    "memory_propose": 10160.4,
+    "approval_callback_to_commit_return_ms": 691.6
+  },
+  "tools": [
+    "memory_bootstrap",
+    "memory_sync",
+    "memory_propose",
+    "memory_health",
+    "memory_read"
+  ],
+  "started_utc": "2026-12-05T11:03:50.331366+00:00",
+  "finished_utc": "2026-12-05T11:04:00.491315+00:00",
+  "before": {
+    "target": null,
+    "index": "d6644bae921571193ffe12a846ec92c6d8a61f3f9d097fe7f4f224c8d79f153c"
+  },
+  "after": {
+    "target": "a56fa4bf37f9d0c8d016814bd9443ac0c2a4a81e931b487ca6f4e3a687f3e3aa",
+    "index": "ca3176ce6fe6164972bf3418f35d058c28a5c5d140dfd328c290399bbc0da33a"
+  },
+  "index_diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -79,0 +80 @@\n",
+    "+| [[public-release-check]] | Public reviewer example | public release check,desktop approval |"
+  ],
+  "journal_info": [
+    {
+      "schema": 2,
+      "entries": 2
+    }
+  ],
+  "journal_clean": true,
+  "target_matches": true,
+  "result": "APPROVED"
+}

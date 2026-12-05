@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-fact-mcp"
+version = "0.5.0"
+description = "Code-driven hybrid retrieval and out-of-band governance MCP server for personal Markdown fact sources"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "tomli>=2.0; python_version < '3.11'",
+    "pyyaml>=6.0",
+    "jieba>=0.42.1",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.24",
+    "fastembed>=0.3.0",
+    "mcp>=2.0.0,<3.0.0",
+    "uvicorn>=0.30.0",
+    "starlette>=0.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

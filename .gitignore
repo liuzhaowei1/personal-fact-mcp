@@ -1,0 +1,32 @@
+# Local virtualenvs and caches
+.venv/
+.index_cache/
+benchmarks/.bench_cache/
+benchmarks/.pilot_runs/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# User-specific local configs and private vaults
+config.local.toml
+config.prod.toml
+config.sandbox.toml
+local_vault/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local research outputs and credentials
+.env
+.env.*
+*.npz
+*.sqlite*
+*.log
+.repro/
+benchmark-runs/

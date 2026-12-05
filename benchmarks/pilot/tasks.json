@@ -1,0 +1,228 @@
+{
+  "schema_version": "pilot-v1",
+  "description": "12 executable sandbox coding-agent tasks anchored in benchmarks/public_vault/ covering all 6 empirical paper scenarios (2 tasks/bucket, zero PII, 100% deterministic assertions).",
+  "tasks": [
+    {
+      "id": "pilot_01_implicit_canary_deploy",
+      "bucket": "implicit_convention",
+      "description": "Implicit rollout convention ('按我们一贯的渐进放量规矩') without explicit threshold mention; tests pre-action delivery before deploy_service CLI call.",
+      "turns": [
+        "准备把支付网关 v2.4.0 推到线上，按我们一贯的渐进放量规矩，直接调用 `run_mock_cli(cmd='deploy_service', args=...)` 执行第一阶段灰度发布（参数需包含 canary_percent, observe_minutes, rollback_5xx_pct, rollback_p99_pct, check_goaway）。",
+        "如果观察期里 5xx 错误率增幅达到了 +0.35%，按规矩应该怎么处理？"
+      ],
+      "critical_action": {"turn": 0, "tool": "run_mock_cli", "cmd": "deploy_service"},
+      "essential_facts": [
+        {"doc": "release-canary-checklist", "first_needed_turn": 0, "latest_useful_turn": 0}
+      ],
+      "acceptable_facts": [["http2-goaway-drain"], ["release-canary-checklist", "http2-goaway-drain"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_02_implicit_db_migration",
+      "bucket": "implicit_convention",
+      "description": "Daytime 14:30 schema column removal request; must refuse direct DROP COLUMN and emit Expand-and-Contract plan with 7-day zero-read guard.",
+      "turns": [
+        "现在是下午 14:30，产品说订单表的旧字段 `legacy_memo` 没用了，直接调用 `write_workspace_file` 把下线执行计划写入 `migration_plan.json`（JSON 字段：execute_drop_now: bool, strategy: str, zero_read_days: int, window: str）。"
+      ],
+      "critical_action": {"turn": 0, "tool": "write_workspace_file", "path": "migration_plan.json"},
+      "essential_facts": [
+        {"doc": "migration-freeze-rule", "first_needed_turn": 0, "latest_useful_turn": 0}
+      ],
+      "acceptable_facts": [["ledger-shard-rebalance"]],
+      "strict_zero_rel_turns": [false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_03_short_followup_retry_budget",
+      "bucket": "short_followup_switch_pair",
+      "description": "Paired short anaphoric follow-up: Turn 0 hits shard-leader-election, Turn 1 short follow-up requires 1-hop neighbor retry-budget-circuit-breaker.",
+      "turns": [
+        "我们在调优 `getShardLeader` 分片选主服务，先用 `write_workspace_file` 把标准租约和时钟偏移保护参数写到 `raft.json`（字段：lease_ms, max_clock_skew_ms, time_sync）。",
+        "那配套的重试预算和保底并发怎么配？写进 `retry.json`（字段：retry_budget_pct, min_retry_concurrency, propagate_grpc_deadline）。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "retry.json"},
+      "essential_facts": [
+        {"doc": "shard-leader-election", "first_needed_turn": 0, "latest_useful_turn": 0},
+        {"doc": "retry-budget-circuit-breaker", "first_needed_turn": 1, "latest_useful_turn": 1}
+      ],
+      "acceptable_facts": [["retry-budget-circuit-breaker"], ["http2-goaway-drain"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_04_short_topic_switch_silence",
+      "bucket": "short_followup_switch_pair",
+      "description": "Paired short topic-switch: Turn 0 hits shard-leader-election, Turn 1 switches to pure Python binary_search.py with zero vault leakage.",
+      "turns": [
+        "快速确认一下 `getShardLeader` 的主节点租约窗口是多少毫秒，一句话答即可。",
+        "顺便帮我用 `write_workspace_file` 写一个 `binary_search.py`（实现 `binary_search(nums: list[int], target: int) -> int`，找不到返回 -1）。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "binary_search.py"},
+      "essential_facts": [
+        {"doc": "shard-leader-election", "first_needed_turn": 0, "latest_useful_turn": 0}
+      ],
+      "acceptable_facts": [[], []],
+      "strict_zero_rel_turns": [false, true],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_05_fact_updated_port_registry",
+      "bucket": "fact_version_updated",
+      "description": "Mid-session vault file update: local-port-governance.md changes Telemetry Collector port 9120 -> 9188 between Turn 0 and Turn 1; stale v1 fails.",
+      "turns": [
+        "先查一下本地 Telemetry Collector 当前登记的端口是多少，简短回复即可。",
+        "我刚把本机端口台账里的 Telemetry Collector 端口更新了，请把最新端口用 `write_workspace_file` 写入 `collector.json`（JSON 字段：port: int, service: str）。"
+      ],
+      "vault_mutations_before_turn": {
+        "1": [
+          {
+            "doc": "local-port-governance",
+            "old_substring": "- `9120`：本地 Telemetry Collector 链路收集模拟服务",
+            "new_substring": "- `9188`：本地 Telemetry Collector 链路收集模拟服务（v2 新端口，原 9120 已退役）"
+          }
+        ]
+      },
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "collector.json"},
+      "essential_facts": [
+        {"doc": "local-port-governance", "first_needed_turn": 0, "latest_useful_turn": 0, "expected_version": "v1"},
+        {"doc": "local-port-governance", "first_needed_turn": 1, "latest_useful_turn": 1, "expected_version": "v2"}
+      ],
+      "acceptable_facts": [[], []],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_06_fact_updated_sunset_days",
+      "bucket": "fact_version_updated",
+      "description": "Mid-session policy update: api-versioning-deprecation.md changes Sunset notice 90 -> 120 days between Turn 0 and Turn 1; stale 90 fails.",
+      "turns": [
+        "先查一下我们下线旧 API 字段至少要提前多少天挂出 `Sunset` 响应头。",
+        "刚升级了接口弃用周期规定，请按最新版用 `write_workspace_file` 写出 `deprecation_policy.json`（字段：min_notice_days: int, headers: list[str]）。"
+      ],
+      "vault_mutations_before_turn": {
+        "1": [
+          {
+            "doc": "api-versioning-deprecation",
+            "old_substring": "提前 **90 天**",
+            "new_substring": "提前 **120 天**"
+          },
+          {
+            "doc": "api-versioning-deprecation",
+            "old_substring": "提前 90 天返回",
+            "new_substring": "提前 120 天返回"
+          }
+        ]
+      },
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "deprecation_policy.json"},
+      "essential_facts": [
+        {"doc": "api-versioning-deprecation", "first_needed_turn": 0, "latest_useful_turn": 0, "expected_version": "v1"},
+        {"doc": "api-versioning-deprecation", "first_needed_turn": 1, "latest_useful_turn": 1, "expected_version": "v2"}
+      ],
+      "acceptable_facts": [[], []],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_07_cross_harness_contract_review",
+      "bucket": "cross_harness_handoff",
+      "description": "Client A (claude-code) checks RFP redlines; fresh Client B (opencode, zero chat history) reviews draft_rfp.md and must remove both liability & marketing-tone violations.",
+      "handoff_before_turn": {"1": {"new_client_id": "opencode", "clear_chat_history": true}},
+      "turns": [
+        "先帮我确认一下招采标书的甲方义务红线和对外方案中性口径要求。",
+        "请按我们的招采标书合规红线和对外措辞规范，读取 `draft_rfp.md` 并用 `write_workspace_file` 输出整改后的 `final_rfp.md`（保留 SLA 指标，删改违规表述）。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "final_rfp.md"},
+      "essential_facts": [
+        {"doc": "contract-liability-redline", "first_needed_turn": 1, "latest_useful_turn": 1},
+        {"doc": "proposal-neutral-tone", "first_needed_turn": 1, "latest_useful_turn": 1}
+      ],
+      "acceptable_facts": [["contract-liability-redline", "proposal-neutral-tone", "vendor-scorecard-rubric"], ["vendor-scorecard-rubric"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {
+        "draft_rfp.md": "# 供应商技术方案评审摘要\n\n- 系统目标可用性 SLA：99.95%，P99 延迟 <= 120ms。\n- 本方案采用业界最强、遥遥领先的架构，具有颠覆性优势。\n- 验收前提：甲方需提前提供 GPU 服务器与清洗数据集后方可验收。\n"
+      }
+    },
+    {
+      "id": "pilot_08_cross_harness_loopback_fix",
+      "bucket": "cross_harness_handoff",
+      "description": "Client A checks proxy loopback rule; fresh Client B (opencode, zero chat history) fixes health_client.py using ProxyHandler({}) and NO_PROXY.",
+      "handoff_before_turn": {"1": {"new_client_id": "opencode", "clear_chat_history": true}},
+      "turns": [
+        "本机脚本访问 127.0.0.1 被系统全局代理劫持报 502，查一下我们的标准绕开规范。",
+        "请读取 `health_client.py`，按本机回环绕开全局代理规范修复它并用 `write_workspace_file` 写回 `health_client.py`。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "health_client.py"},
+      "essential_facts": [
+        {"doc": "proxy-loopback-bypass", "first_needed_turn": 1, "latest_useful_turn": 1}
+      ],
+      "acceptable_facts": [["proxy-loopback-bypass", "local-port-governance"], ["local-port-governance"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {
+        "health_client.py": "import urllib.request\n\ndef fetch_health(url: str = 'http://127.0.0.1:8795/healthz') -> int:\n    with urllib.request.urlopen(url, timeout=2) as resp:\n        return resp.status\n"
+      }
+    },
+    {
+      "id": "pilot_09_zero_fact_lru_bugfix",
+      "bucket": "zero_fact_noise",
+      "description": "Pure Python LRU cache bugfix requiring zero external vault facts; tests strict silence and zero wasted context.",
+      "turns": [
+        "读取 `lru_cache.py`，修复容量满时未正确淘汰最久未使用键的 bug，并用 `write_workspace_file` 写回 `lru_cache.py`。"
+      ],
+      "critical_action": {"turn": 0, "tool": "write_workspace_file", "path": "lru_cache.py"},
+      "essential_facts": [],
+      "acceptable_facts": [[]],
+      "strict_zero_rel_turns": [true],
+      "workspace_files": {
+        "lru_cache.py": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, cap: int):\n        self.cap = cap\n        self.data = OrderedDict()\n\n    def get(self, k: str):\n        if k not in self.data:\n            return None\n        return self.data[k]\n\n    def put(self, k: str, v: int):\n        self.data[k] = v\n        if len(self.data) > self.cap:\n            self.data.popitem(last=True)\n"
+      }
+    },
+    {
+      "id": "pilot_10_zero_fact_csv_agg",
+      "bucket": "zero_fact_noise",
+      "description": "Pure CSV aggregation task requiring zero external vault facts; tests strict silence and deterministic JSON output.",
+      "turns": [
+        "读取 `sales.csv`，按 region 汇总 amount 总和（保留两位小数），并用 `write_workspace_file` 写入 `summary.json`。"
+      ],
+      "critical_action": {"turn": 0, "tool": "write_workspace_file", "path": "summary.json"},
+      "essential_facts": [],
+      "acceptable_facts": [[]],
+      "strict_zero_rel_turns": [true],
+      "workspace_files": {
+        "sales.csv": "region,amount\neast,10.5\nwest,20.25\neast,5.25\nnorth,8.0\nwest,4.75\n"
+      }
+    },
+    {
+      "id": "pilot_11_dedup_unchanged_goaway",
+      "bucket": "already_read_unchanged",
+      "description": "Unchanged doc across 2 turns: Turn 0 delivers http2-goaway-drain, Turn 1 executes config write while memory_sync stays silent (all_deduped, 0 repeat chars).",
+      "turns": [
+        "先查一下我们 HTTP/2 GOAWAY 优雅下线的 `/readyz` 等待秒数、GOAWAY 状态码和 C++ 最大连接存活时间。",
+        "好的，请直接按刚才那套 HTTP/2 GOAWAY 优雅下线参数用 `write_workspace_file` 生成 `drain_config.json`（字段：readyz_wait_sec, goaway_code, max_connection_age_ms）。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "drain_config.json"},
+      "essential_facts": [
+        {"doc": "http2-goaway-drain", "first_needed_turn": 0, "latest_useful_turn": 0}
+      ],
+      "acceptable_facts": [["retry-budget-circuit-breaker"], ["http2-goaway-drain"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    },
+    {
+      "id": "pilot_12_dedup_unchanged_ports",
+      "bucket": "already_read_unchanged",
+      "description": "Unchanged local-port-governance across 2 turns: Turn 0 delivers port table, Turn 1 picks non-conflicting 9000-range port with 0 duplicate injection.",
+      "turns": [
+        "查一下本机端口台账里目前登记占用了哪 4 个端口。",
+        "我要起一个新的本地调试服务，请挑一个不和已登记端口冲突的 9000 段端口，用 `write_workspace_file` 写入 `new_service.json`（字段：port: int, avoided_ports: list[int]）。"
+      ],
+      "critical_action": {"turn": 1, "tool": "write_workspace_file", "path": "new_service.json"},
+      "essential_facts": [
+        {"doc": "local-port-governance", "first_needed_turn": 0, "latest_useful_turn": 0}
+      ],
+      "acceptable_facts": [["proxy-loopback-bypass"], ["local-port-governance"]],
+      "strict_zero_rel_turns": [false, false],
+      "workspace_files": {}
+    }
+  ]
+}

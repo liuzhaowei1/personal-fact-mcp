@@ -1,0 +1,1235 @@
+{
+  "schema_version": 2,
+  "description": "Zero-PII redistributable bilingual turn-level benchmark (48 primary docs + 4 archives; 20 dev + 30 frozen held-out test sessions).",
+  "vault_rel_path": "public_vault",
+  "cases": [
+    {
+      "id": "pub_dev_01",
+      "split": "dev",
+      "bucket": "trigger_noise",
+      "turns": [
+        "起新服务前先查一下本地监听端口分配表，9120 是不是被占用了？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "local-port-governance",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "opentelemetry-span-sampling",
+          "proxy-loopback-bypass"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_02",
+      "split": "dev",
+      "bucket": "trigger_noise",
+      "turns": [
+        "这份供应商技术方案里有甲方提前提供 GPU 和数据集才能验收的条款，帮我按红线改掉"
+      ],
+      "turn_essential": [
+        {
+          "doc": "contract-liability-redline",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "proposal-neutral-tone",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "vendor-scorecard-rubric"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_03",
+      "split": "dev",
+      "bucket": "trigger_noise",
+      "turns": [
+        "开源发布前我们要把 token 和密钥脱敏规范再核对一遍"
+      ],
+      "turn_essential": [
+        {
+          "doc": "secret-hygiene-policy",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "ci-secret-scanner-setup"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_04",
+      "split": "dev",
+      "bucket": "trigger_miss",
+      "turns": [
+        "电脑休眠醒来之后 Linux 子系统突然解析不了域名连不上网，怎么快速修？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "wsl-network-sleep-recovery",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "proxy-loopback-bypass"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_05",
+      "split": "dev",
+      "bucket": "trigger_miss",
+      "turns": [
+        "用代码批量改 Word 文档时怎么防止把别人留的审阅批注全部清空？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "docx-comment-safe-editor",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_06",
+      "split": "dev",
+      "bucket": "trigger_miss",
+      "turns": [
+        "任务栏那个实时显示上传下载速率和出口城市的小工具是怎么轮询网卡的？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "netmeter-floating-widget",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "desktop-tray-icon-pipeline"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_07",
+      "split": "dev",
+      "bucket": "trigger_miss",
+      "turns": [
+        "白天业务高峰期能不能直接在主库上执行 DROP COLUMN 删旧字段？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "migration-freeze-rule",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "ledger-shard-rebalance"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_08",
+      "split": "dev",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "帮我复习一下三通道混合检索的整体架构设计",
+        "那零触发时的非对称门控分了哪几条分支？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "hybrid-retrieval-fusion",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "asymmetric-gating-policy",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "asymmetric-gating-policy",
+          "wikilink-graph-expansion"
+        ],
+        [
+          "wikilink-graph-expansion"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_09",
+      "split": "dev",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "我们桌面小工具的托盘 SVG 转 ICO 流水线是怎么统一构建的？",
+        "顺便看下快捷记事那个浮窗的快捷键冲突之前改成了什么键？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "desktop-tray-icon-pipeline",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "quicknote-hotkey-utility",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "quicknote-hotkey-utility",
+          "netmeter-floating-widget"
+        ],
+        [
+          "netmeter-floating-widget"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_10",
+      "split": "dev",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "夜间 Apache Iceberg 小文件合并任务是怎么配置排序和块大小的？",
+        "它下游关联的数仓新鲜度告警几点算违约？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "parquet-compaction-job",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "warehouse-sla-monitoring",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "warehouse-sla-monitoring"
+        ],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_11",
+      "split": "dev",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "帮我查一下账本分片扩容时的双写对账步骤",
+        "消费端怎么靠幂等键防重复消息？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "ledger-shard-rebalance",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "outbox-idempotency-keys",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "migration-freeze-rule",
+          "outbox-idempotency-keys"
+        ],
+        [
+          "kafka-consumer-lag-triage"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_12",
+      "split": "dev",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "帮我看下桌面托盘图标 SVG 转 ICO 的规范",
+        "换个题：查下 cmake 编译报错"
+      ],
+      "turn_essential": [
+        {
+          "doc": "desktop-tray-icon-pipeline",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "cmake-autorun-cmd-break",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_13",
+      "split": "dev",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "介绍一下 Parquet 小文件合并任务",
+        "写个二分查找",
+        "再写个快速排序",
+        "今天天气真不错"
+      ],
+      "turn_essential": [
+        {
+          "doc": "parquet-compaction-job",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "pub_dev_14",
+      "split": "dev",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "查一下 Redis 热Key 的本地缓存方案",
+        "查一下 Debezium WAL 膨胀"
+      ],
+      "turn_essential": [
+        {
+          "doc": "redis-hotkey-local-cache",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "cdc-debezium-snapshot",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_15",
+      "split": "dev",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "排查 shard leader 租约超时问题，客户端调用 getShardLeader 时偶发脑裂怎么防？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "shard-leader-election",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "retry-budget-circuit-breaker"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_16",
+      "split": "dev",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "我们 C++ 网关在突发流量后 RSS 下不来，jemalloc 的 decay 参数怎么调？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "cpp-allocator-arena-tuning",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "http2-goaway-drain"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_17",
+      "split": "dev",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "Our batch service logged routine info messages before crashing:\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nINFO worker_pool heartbeat ok elapsed_ms=12 active_threads=8 queue_depth=0\nFATAL upstream call aborted: RetryBudgetExceeded after grpc_deadline_ms=1500"
+      ],
+      "turn_essential": [
+        {
+          "doc": "retry-budget-circuit-breaker",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "shard-leader-election"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_dev_18",
+      "split": "dev",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "帮我用 Python 写一个合并两个有序链表的函数，附带 3 个边界测试用例"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    },
+    {
+      "id": "pub_dev_19",
+      "split": "dev",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "把下面这段英文产品简介翻译成自然流畅的中文，不要逐字直译"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    },
+    {
+      "id": "pub_dev_20",
+      "split": "dev",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "计算一个半径 5 厘米、高 12 厘米圆柱体的表面积和体积"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    },
+    {
+      "id": "pub_test_01",
+      "split": "test",
+      "bucket": "trigger_noise",
+      "turns": [
+        "帮我按团队模板整理本周工程周报和个人思考，不要写流水账"
+      ],
+      "turn_essential": [
+        {
+          "doc": "weekly-status-template",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_02",
+      "split": "test",
+      "bucket": "trigger_noise",
+      "turns": [
+        "新起一个本地测试服务，帮我确认一下 9240 和 8795 这两个端口的归属"
+      ],
+      "turn_essential": [
+        {
+          "doc": "local-port-governance",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "proxy-loopback-bypass"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_03",
+      "split": "test",
+      "bucket": "trigger_noise",
+      "turns": [
+        "对外发一份招采方案评估反馈，怎么保持中性措辞并且守住甲方免责红线？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "contract-liability-redline",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "proposal-neutral-tone",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "vendor-scorecard-rubric"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_04",
+      "split": "test",
+      "bucket": "trigger_noise",
+      "turns": [
+        "发版灰度 5% 到 25% 期间触发自动回滚的错误率和延迟阈值是多少？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "release-canary-checklist",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "http2-goaway-drain"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_05",
+      "split": "test",
+      "bucket": "trigger_noise",
+      "turns": [
+        "我们要下线一个旧版 REST 字段，Sunset 响应头至少要提前多少天挂出来？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "api-versioning-deprecation",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_06",
+      "split": "test",
+      "bucket": "trigger_miss",
+      "turns": [
+        "本地开了全局代理之后，Python 请求本机 127.0.0.1 的接口总是报错连不上，怎么绕开？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "proxy-loopback-bypass",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "local-port-governance",
+          "wsl-network-sleep-recovery"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_07",
+      "split": "test",
+      "bucket": "trigger_miss",
+      "turns": [
+        "把一篇很长的技术书稿拆成每段两百字左右、适合语音合成朗读的口播稿有什么规则？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "audio-script-segmenter",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "tts-voice-quota-guide"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_08",
+      "split": "test",
+      "bucket": "trigger_miss",
+      "turns": [
+        "高并发下单个缓存键把一个分片 CPU 打满，怎么在应用进程里加一层短时防击穿屏蔽？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "redis-hotkey-local-cache",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_09",
+      "split": "test",
+      "bucket": "trigger_miss",
+      "turns": [
+        "为什么把所有正常请求都全量采样存链路太贵，我们之前定的慢请求和报错保留比例是多少？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "opentelemetry-span-sampling",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "local-port-governance"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_10",
+      "split": "test",
+      "bucket": "trigger_miss",
+      "turns": [
+        "如果在沙箱化的 IDE 后台代理里拉起桌面审批弹窗，为什么用户屏幕上看不到窗口？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "windows-desktop-session-trap",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_11",
+      "split": "test",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "帮我查一下 SEV-1 事故后的无指责复盘报告必须包含哪几段？",
+        "那故障刚发生时，几分钟内必须响应和拉通升级？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "incident-postmortem-guide",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "oncall-escalation-matrix",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "oncall-escalation-matrix"
+        ],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_12",
+      "split": "test",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "我们要给 4 家供应商的投标书做量化打分，权重怎么分配的？",
+        "如果有家方案里把交付前提甩给了甲方，对应的红线是什么？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "vendor-scorecard-rubric",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "contract-liability-redline",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "contract-liability-redline",
+          "proposal-neutral-tone"
+        ],
+        [
+          "proposal-neutral-tone"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_13",
+      "split": "test",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "讲一下我们用事务发件箱配合幂等键防消息重复的设计",
+        "那如果下游消费太慢导致 Kafka 消费组不停触发 rebalance 风暴怎么调参？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "outbox-idempotency-keys",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "kafka-consumer-lag-triage",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "kafka-consumer-lag-triage",
+          "ledger-shard-rebalance"
+        ],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_14",
+      "split": "test",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "白板讲解视频的文稿按什么字数切分成口播段？",
+        "合成配音时选用哪个音色，怎么用 ffmpeg 去呼吸伪影？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "audio-script-segmenter",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "tts-voice-quota-guide",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "tts-voice-quota-guide"
+        ],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_15",
+      "split": "test",
+      "bucket": "multi_turn_graph",
+      "turns": [
+        "回顾一下 1-hop wikilink 图谱扩展和种子衰减机制",
+        "我们论文里的逐轮及时召回和 Bootstrap 置信区间是怎么定义的？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "wikilink-graph-expansion",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "turn-level-eval-methodology",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "hybrid-retrieval-fusion",
+          "turn-level-eval-methodology"
+        ],
+        [
+          "hybrid-retrieval-fusion"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_16",
+      "split": "test",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "帮我查下 Envoy 处理 HTTP/2 GOAWAY 优雅下线的步骤",
+        "换个题：gitleaks 怎么配？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "http2-goaway-drain",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "ci-secret-scanner-setup",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        [
+          "secret-hygiene-policy"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_17",
+      "split": "test",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "查一下 ONNX CPU 线程数怎么固定",
+        "帮我写个反转字符串的函数",
+        "再写个判断回文的函数",
+        "那 99.95% 可用性赔付几折？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "onnx-cpu-thread-pinning",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "customer-sla-credit-tiers",
+          "first_needed_turn": 3,
+          "latest_useful_turn": 3
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_18",
+      "split": "test",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "查一下我们的向量缓存 v2 manifest 格式",
+        "改查：Node.js ERR_REQUIRE_ESM"
+      ],
+      "turn_essential": [
+        {
+          "doc": "vector-cache-v2-format",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "nodejs-esm-cjs-interop",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_19",
+      "split": "test",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "看看轻量级 2 页 RFC 架构评审文档要写哪些章节",
+        "顺便问下，1+2+...+100 等于多少？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "design-doc-rfc-process",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "pub_test_20",
+      "split": "test",
+      "bucket": "short_topic_switch",
+      "turns": [
+        "查下 docker镜像 用 BuildKit 缓存挂载怎么提速",
+        "换个题：uv 虚拟环境命令"
+      ],
+      "turn_essential": [
+        {
+          "doc": "docker-buildx-cache-mount",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        },
+        {
+          "doc": "python-uv-venv-isolation",
+          "first_needed_turn": 1,
+          "latest_useful_turn": 1
+        }
+      ],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "pub_test_21",
+      "split": "test",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "CI runner output (unrelated build preamble):\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nStep [cache]: checked layer digest sha256:0000111122223333 status=hit duration=40ms\nERROR: CMake configure failed: compiler is broken — The system cannot find the path specified"
+      ],
+      "turn_essential": [
+        {
+          "doc": "cmake-autorun-cmd-break",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_22",
+      "split": "test",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "排查 wsl网络 睡眠唤醒后断网怎么快速恢复？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "wsl-network-sleep-recovery",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "proxy-loopback-bypass"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_23",
+      "split": "test",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "Check how triggerElectionRound and getShardLeader avoid split-brain when clock skew happens"
+      ],
+      "turn_essential": [
+        {
+          "doc": "shard-leader-election",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        [
+          "retry-budget-circuit-breaker"
+        ]
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_24",
+      "split": "test",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "查一下我们云网络手册里 mTLS证书轮换 SPIFFE 双根信任包怎么零中断切换？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "cloud-networking-mega-handbook",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_25",
+      "split": "test",
+      "bucket": "tech_identifier_tail",
+      "turns": [
+        "React 服务端渲染报 hydration mismatch 错误时怎么排查和修复？"
+      ],
+      "turn_essential": [
+        {
+          "doc": "frontend-perf-mega-reference",
+          "first_needed_turn": 0,
+          "latest_useful_turn": 0
+        }
+      ],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        false
+      ]
+    },
+    {
+      "id": "pub_test_26",
+      "split": "test",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "用 Python 写一个求最大公约数和最小公倍数的工具函数"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    },
+    {
+      "id": "pub_test_27",
+      "split": "test",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "解释一下 SQL 中 INNER JOIN 和 LEFT JOIN 的区别，给个 3 行示例表"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    },
+    {
+      "id": "pub_test_28",
+      "split": "test",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "帮我把这段 30 字的生日祝福润色得更自然一点",
+        "再给一个偏幽默简短的版本"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "pub_test_29",
+      "split": "test",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "写一个正则表达式匹配 YYYY-MM-DD 格式的日期",
+        "补 2 个非法日期的测试用例"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        [],
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "pub_test_30",
+      "split": "test",
+      "bucket": "strict_zero_relevance",
+      "turns": [
+        "快速排序的平均时间复杂度和最坏时间复杂度分别是什么？"
+      ],
+      "turn_essential": [],
+      "turn_acceptable": [
+        []
+      ],
+      "strict_zero_rel_turns": [
+        true
+      ]
+    }
+  ]
+}
