@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "personal-fact-mcp: Markdown as Single Source of Truth"
+message: "If you use this software or its benchmark suite, please cite both the companion SSRN preprint and the Zenodo software archive."
+type: software
+authors:
+  - given-names: Zhaowei
+    family-names: Liu
+    orcid: "https://orcid.org/0009-0005-9089-8102"
+    affiliation: "Independent Researchers"
+  - given-names: Cheng
+    family-names: Jiang
+    affiliation: "Independent Researchers"
+repository-code: "https://github.com/liuzhaowei1/personal-fact-mcp"
+url: "https://github.com/liuzhaowei1/personal-fact-mcp"
+license: Apache-2.0
+version: "0.5.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24865331"
+keywords:
+  - model-context-protocol
+  - coding-agents
+  - markdown-memory
+  - hybrid-retrieval
+  - write-governance
+preferred-citation:
+  type: article
+  title: "Markdown as Single Source of Truth: A Local, Model-Agnostic MCP Architecture for Timely Recall and Governed Memory Evolution in Coding Agents"
+  authors:
+    - given-names: Zhaowei
+      family-names: Liu
+      orcid: "https://orcid.org/0009-0005-9089-8102"
+    - given-names: Cheng
+      family-names: Jiang
+  year: 2026
+  journal: "SSRN Electronic Journal"
+  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264"

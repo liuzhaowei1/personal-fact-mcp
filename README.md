@@ -2,7 +2,20 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-0969da.svg)](https://github.com/liuzhaowei1/personal-fact-mcp/releases/tag/v0.5.0)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865331.svg)](https://doi.org/10.5281/zenodo.24865331)
+[![SSRN Preprint](https://img.shields.io/badge/SSRN-Abstract%207788264-1f56b3.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264)
+
 A local, model-agnostic **Model Context Protocol (MCP)** server that decouples your personal Markdown knowledge/memory vault from any specific AI coding agent harness (Claude Code, OpenCode, Codex, Cursor, Antigravity, Reasonix, etc.).
+
+---
+
+## Video Walkthrough
+
+5-minute English walkthrough covering the architecture, tri-channel hybrid retrieval, Track A/B empirical results, dual-model pilot, and out-of-band Windows Diff write governance:
+
+https://github.com/user-attachments/assets/72ac4300-e7a1-42c9-b7a9-b79b68feb1b9
 
 ---
 
@@ -40,8 +53,9 @@ Already have the server running and want to connect a **second** Agent client? G
    - **Resident Persona Layer (`memory_bootstrap`)**: compact always-on operational directives (`DIRECTIVES.md`) and `⚠️` behavioral constraints injected once per session.
    - **Incremental Factual Layer (`memory_sync`)**: turn-by-turn verbatim message retrieval with version-aware per-session deduplication (`NO_NEW_CONTEXT` with silence reason when nothing new is relevant; auto-re-injects if a file changes on disk) and `reset_compact=True` support after context compaction.
    - **Two Modes**: `precise` (minimal sufficient context set) vs. `panoramic` (broad synthesis with higher 1-hop graph weight, relaxed thresholds, and larger char budget).
-4. **Out-of-Band Write Governance (Immune to Client `yolo` Mode)**
+4. **Out-of-Band MCP Write Governance (Even Under Client `yolo` / Auto-Approve Mode)**
    - Default-readonly client whitelist (`readonly` vs. opt-in `approvable_write`), optional Bearer token identity binding (`[auth.tokens]` / `stdio --client-id`), mandatory full-file `memory-writing-rules` read gate (hash-bound), static YAML & full `INDEX.md` contract validation, TOCTOU baseline verification + cross-process commit lock + multi-file rollback journal, and a **native desktop Tkinter red/green Diff approval dialog** backed by an auto-paired `X-Approval-Token` daemon channel (zero unauthenticated approval endpoints).
+   - **Threat-model boundary**: guards the MCP write path (`memory_propose`) even under client auto-approve / `yolo` modes; direct disk writes bypassing MCP remain governed by OS file permissions.
 
 ---
 
@@ -118,6 +132,30 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\server_ctl.ps
 - `AGENT_SETUP.md` / `AGENT_SETUP_CN.md` — Agent-First self-deployment & onboarding playbooks
 - `scripts/` — Portable `server_ctl.sh`, `server_ctl.ps1`, and WSL-to-Windows `approval_daemon_ctl.ps1`
 - `tests/` — Self-contained `pytest` suite running against `starter_vault/`
+
+## Citation
+
+If you use `personal-fact-mcp` or its benchmark in academic or engineering work, please cite the companion SSRN preprint and the Zenodo software archive:
+
+```bibtex
+@article{liu2026markdownssot,
+  title   = {Markdown as Single Source of Truth: A Local, Model-Agnostic MCP Architecture for Timely Recall and Governed Memory Evolution in Coding Agents},
+  author  = {Liu, Zhaowei and Jiang, Cheng},
+  year    = {2026},
+  journal = {SSRN Electronic Journal},
+  note    = {Preprint, Abstract ID 7788264},
+  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264}
+}
+
+@software{liu2026personalfactmcp,
+  title   = {personal-fact-mcp (v0.5.0)},
+  author  = {Liu, Zhaowei and Jiang, Cheng},
+  year    = {2026},
+  version = {0.5.0},
+  doi     = {10.5281/zenodo.24865331},
+  url     = {https://doi.org/10.5281/zenodo.24865331}
+}
+```
 
 ## License
 

@@ -2,7 +2,20 @@
 
 [English](README.md) | [简体中文](README_CN.md)
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-0969da.svg)](https://github.com/liuzhaowei1/personal-fact-mcp/releases/tag/v0.5.0)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865331.svg)](https://doi.org/10.5281/zenodo.24865331)
+[![SSRN Preprint](https://img.shields.io/badge/SSRN-Abstract%207788264-1f56b3.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264)
+
 一个本地、模型无关的 **Model Context Protocol (MCP)** 服务，把你的个人 Markdown 记忆/事实库从任意单一 AI Agent 宿主（Claude Code、OpenCode、Codex、Cursor、Antigravity、Reasonix 等）中彻底解耦，让多个客户端共用同一份可检索、可受控写入的个人事实源。
+
+---
+
+## 论文配套视频演示（英文 · 5 分钟）
+
+系统介绍设计动机、双层供给与五工具契约、三通道混合检索与非对称门控、Track A/B 实证结果、双模型 Pilot 及带外 Windows Diff 写入防线：
+
+https://github.com/user-attachments/assets/72ac4300-e7a1-42c9-b7a9-b79b68feb1b9
 
 ---
 
@@ -39,8 +52,9 @@
    - **常驻画像层（`memory_bootstrap`）**：新会话开场一次性注入精简行为准则（`DIRECTIVES.md`）与 `⚠️` 硬约束清单；
    - **增量事实层（`memory_sync`）**：每轮原样传入用户原话，按会话+内容哈希去重（无新增返回带原因注释的 `NO_NEW_CONTEXT`，磁盘文件更新后自动允许重注），支持上下文压缩后传 `reset_compact=True` 重置；
    - **双档模式**：`precise`（最小充分集，日常默认）与 `panoramic`（全景广度梳理，提升 1-hop 图谱权重、放宽阈值与字符预算）。
-4. **带外写入治理（无视客户端 `yolo` 自动批准模式）**
+4. **带外 MCP 写入治理（即使在客户端 `yolo` / 自动批准模式下仍受控）**
    - 默认只读客户端白名单（`readonly` / 按需开放 `approvable_write`）、可选 `[auth.tokens]` Bearer Token / `stdio --client-id` 身份强绑、绑定内容哈希的 `memory-writing-rules` 全文门禁、YAML 重复键与 `INDEX.md` 整表静态校验、跨进程提交锁 + 基线哈希防 TOCTOU 覆盖 + 双文件前镜像回滚，以及由自动配对 `X-Approval-Token` 保护的**本地桌面红绿 Diff 实时审批浮窗**。
+   - **安全边界**：本防线保护经由 MCP（`memory_propose`）发起的写入通道；绕开 MCP 的直接磁盘写入仍由操作系统文件权限约束。
 
 ---
 
@@ -110,6 +124,30 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\server_ctl.ps
 - `AGENT_SETUP.md` / `AGENT_SETUP_CN.md` — 面向 AI Agent 的自助部署与接入剧本
 - `scripts/` — 跨平台启停脚本（`server_ctl.sh`、`server_ctl.ps1`、`approval_daemon_ctl.ps1`）
 - `tests/` — 基于 `starter_vault/` 的独立 `pytest` 测试集
+
+## 引用（Citation）
+
+如果在科研或工程中使用了 `personal-fact-mcp` 或公开评测基准，请引用配套 SSRN 预印本与 Zenodo 软件归档：
+
+```bibtex
+@article{liu2026markdownssot,
+  title   = {Markdown as Single Source of Truth: A Local, Model-Agnostic MCP Architecture for Timely Recall and Governed Memory Evolution in Coding Agents},
+  author  = {Liu, Zhaowei and Jiang, Cheng},
+  year    = {2026},
+  journal = {SSRN Electronic Journal},
+  note    = {Preprint, Abstract ID 7788264},
+  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264}
+}
+
+@software{liu2026personalfactmcp,
+  title   = {personal-fact-mcp (v0.5.0)},
+  author  = {Liu, Zhaowei and Jiang, Cheng},
+  year    = {2026},
+  version = {0.5.0},
+  doi     = {10.5281/zenodo.24865331},
+  url     = {https://doi.org/10.5281/zenodo.24865331}
+}
+```
 
 ## 开源协议
 
