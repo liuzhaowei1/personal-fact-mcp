@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-0969da.svg)](https://github.com/liuzhaowei1/personal-fact-mcp/releases/tag/v0.5.0)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865331.svg)](https://doi.org/10.5281/zenodo.24865331)
+[![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24865331-blue.svg)](https://doi.org/10.5281/zenodo.24865331)
 [![SSRN Preprint](https://img.shields.io/badge/SSRN-Abstract%207788264-1f56b3.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264)
 
 一个本地、模型无关的 **Model Context Protocol (MCP)** 服务，把你的个人 Markdown 记忆/事实库从任意单一 AI Agent 宿主（Claude Code、OpenCode、Codex、Cursor、Antigravity、Reasonix 等）中彻底解耦，让多个客户端共用同一份可检索、可受控写入的个人事实源。
