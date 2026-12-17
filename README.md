@@ -5,7 +5,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-0969da.svg)](https://github.com/liuzhaowei1/personal-fact-mcp/releases/tag/v0.5.0)
 [![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24865331-blue.svg)](https://doi.org/10.5281/zenodo.24865331)
-[![SSRN Preprint](https://img.shields.io/badge/SSRN-Abstract%207788264-1f56b3.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264)
+[![SSRN DOI](https://img.shields.io/badge/SSRN%20DOI-10.2139%2Fssrn.7788264-1f56b3.svg)](https://doi.org/10.2139/ssrn.7788264)
 
 A local, model-agnostic **Model Context Protocol (MCP)** server that decouples your personal Markdown knowledge/memory vault from any specific AI coding agent harness (Claude Code, OpenCode, Codex, Cursor, Antigravity, Reasonix, etc.).
 
@@ -144,7 +144,8 @@ If you use `personal-fact-mcp` or its benchmark in academic or engineering work,
   year    = {2026},
   journal = {SSRN Electronic Journal},
   note    = {Preprint, Abstract ID 7788264},
-  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7788264}
+  doi     = {10.2139/ssrn.7788264},
+  url     = {https://doi.org/10.2139/ssrn.7788264}
 }
 
 @software{liu2026personalfactmcp,
